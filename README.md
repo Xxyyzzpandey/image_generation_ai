@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Child Face AI Illustrator
 
-## Getting Started
+A small end-to-end prototype that allows users to upload a child’s photo and generates a **stylized illustrated version of the face**, seamlessly inserted into a provided illustration. Built with **Next.js, Tailwind CSS, and StableHorde (Stable Diffusion)** for AI personalization.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+##  Demo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Upload a child photo
+- Wait for AI to generate a cartoon-style illustration
+- View the final personalized illustration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+##  Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+child-face-ai-illustrator/
+│
+├─ app/ # Next.js frontend
+│ ├─ page.tsx
+│ └─ api/
+│    ├─ generate/route.ts # Submit child photo to StableHorde
+│    └─ status/route.ts # Poll job status
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+[User Browser]
+   |
+   v
+[Next.js Frontend] -- Uploads Child Photo --> [Backend API (/api/generate)]
+    | |
+|<---------------- Job ID ----------------------|
+     |
+     v
+[Polling API (/api/status)] -----> [StableHorde / Stable Diffusion Model]
+     |
+     v
+[Generated stylized illustration]
+     |
+     v
+[Frontend displays result]
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+**Notes:**
+- Async job submission avoids backend timeout
+- Polling handles queue-based Free-tier StableHorde
+- Image URL returned directly, no base64 conversion needed
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Technologies Used
+
+- **Frontend:** Next.js, React, Tailwind CSS  
+- **Backend:** Node.js API routes  
+- **AI Model:** StableHorde (community-powered, uses Stable Diffusion / SDXL)  
+- **Deployment:** Can be deployed on Vercel / AWS / any preferred cloud
+
+---
+
+## How It Works
+
+1. User uploads a child’s photo
+2. Frontend sends it to `/api/generate` (backend)
+3. Backend submits the job to StableHorde API
+4. Frontend polls `/api/status` for job completion
+5. Once finished, the AI-generated stylized face is inserted into the provided illustration
+6. Result is displayed to the user
+
+---
+
+## Model Choice
+
+- **StableHorde / Stable Diffusion** chosen because:
+  - Free-tier, community-powered AI
+  - Supports image-to-image generation
+  - Allows stylized illustration for child-friendly outputs
+  - Easy integration with async API submission
+
+---
+
+##  Limitations
+
+- Free-tier API may have **long queue times**
+- Face placement may not be perfectly aligned in some backgrounds
+- Style control depends on prompt quality
+- Complex or low-quality input photos may fail to detect face properly
+
+---
+
+## Improvements for v2
+
+- Automatic face detection and cropping
+- Multiple style options: Pixar, Disney, anime, cartoon
+- Progress bar showing queue position
+- Support multiple background illustrations and drag-drop positioning
+- Retry mechanism for failed jobs
+- Add real-time preview while AI is generating
+
+
+
+
