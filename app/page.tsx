@@ -40,8 +40,8 @@ export default function Home() {
 
       if (data.done) {
         clearInterval(interval);
-        setImage(data.image); // ✅ URL
-        setStatus("Completed ✅");
+        setImage(data.image); 
+        setStatus("Completed ");
       } else {
         setStatus(
           data.processing
@@ -81,7 +81,7 @@ export default function Home() {
           bg-gradient-to-r from-sky-500 to-indigo-600
           hover:from-sky-400 hover:to-indigo-500 transition"
         >
-          🚀 Generate Image
+          Generate Image
         </button>
 
         {status && (

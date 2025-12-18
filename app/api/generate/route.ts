@@ -36,7 +36,7 @@ Use soft lighting, vibrant colors, smooth lines, and a playful style suitable fo
       {
         headers: {
           "Content-Type": "application/json",
-          apikey: "0000000000", // PUBLIC FREE KEY
+          apikey: "4Erk8iYRvDPmfYabKzGNwg", 
         },
       }
     );
